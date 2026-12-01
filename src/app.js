@@ -1,8 +1,18 @@
 const express = require("express");
 const cartController = require("./controllers/cartController");
-const inventoryController = require("./controllers/inventoryController");
+const createInventoryController = require("./controllers/inventoryController");
+const createInventoryHealthService = require("./services/inventoryHealthService");
+const inventoryHealthRules = require("./services/inventoryHealthRules");
+const seedStoreRepository = require("./repositories/seedStoreRepository");
 const cartService = require("./services/cartService");
 const SeedData = require("./seedData/seedData");
+
+const inventoryController = createInventoryController({
+  inventoryHealthService: createInventoryHealthService({
+    storeRepository: seedStoreRepository,
+    rules: inventoryHealthRules,
+  }),
+});
 
 const app = express();
 app.use(express.json());
