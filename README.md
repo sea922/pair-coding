@@ -196,16 +196,25 @@ Response Body
 ### Inventory Health
 
 ```http
-GET /inventory/health?storeid=<storeid>
+GET /inventory/health?storeId=<storeId>
 ```
 
 Response Body
 
-```json lines
+```json
 {
-  // to be implemented.
+  "storeId": "store101",
+  "status": "WARNING",
+  "outOfStock": [],
+  "lowStock": [
+    { "productId": "product101", "productName": "Wheat Bread", "availableStock": 8, "threshold": 10 }
+  ]
 }
 ```
+
+`status` is `HEALTHY` when both lists are empty, otherwise `WARNING`. A product is `lowStock` when `0 < availableStock <= threshold` and `outOfStock` when `availableStock === 0`; each product appears in at most one list.
+
+Errors: `400` when `storeId` is missing, `404` when the store does not exist.
 
 ## Technology Stack
 
