@@ -39,6 +39,14 @@ class GroceryProduct extends Product {
     /** @type {number} */
     this.discount = discount;
   }
+
+  isOutOfStock() {
+    return this.availableStock === 0;
+  }
+
+  isLowStock() {
+    return this.availableStock > 0 && this.availableStock <= this.threshold;
+  }
 }
 
 module.exports = GroceryProduct;
